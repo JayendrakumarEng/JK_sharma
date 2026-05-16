@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Interview Assistant",
+  "version": "0.1.0",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://meet.google.com/*", "https://*.zoom.us/*"],
+  "background": {"service_worker": "dist/background/index.js", "type": "module"},
+  "action": {"default_popup": "popup.html"},
+  "content_scripts": [{"matches": ["https://meet.google.com/*", "https://*.zoom.us/*"], "js": ["dist/content/index.js"]}],
+  "commands": {"toggle-overlay": {"suggested_key": {"default": "Ctrl+Shift+Y"}, "description": "Toggle Interview Assistant overlay"}}
+}
